@@ -1,0 +1,29 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center mt-5">
+    <h1>Welcome to TechCore Solutions</h1>
+    <p class="lead mt-3">Employee Management &amp; Payroll System</p>
+    <hr />
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title">Employees</h4>
+                    <p class="card-text">Manage employee records — add, edit, view, and delete employees.</p>
+                    <a asp-controller="Employees" asp-action="Index" class="btn btn-primary">Go to Employees</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title">Payroll</h4>
+                    <p class="card-text">Process payroll transactions and view salary computations.</p>
+                    <a asp-controller="Payrolls" asp-action="Index" class="btn btn-success">Go to Payroll</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

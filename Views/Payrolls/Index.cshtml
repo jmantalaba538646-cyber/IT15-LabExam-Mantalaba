@@ -1,0 +1,43 @@
+@model IEnumerable<MyMvcApp.Models.Payroll>
+
+@{
+    ViewData["Title"] = "Payroll Records";
+}
+
+<h2>Payroll Records</h2>
+<p>
+    <a asp-action="Create" class="btn btn-primary btn-sm">+ Add Payroll Record</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Payroll ID</th>
+            <th>Employee</th>
+            <th>Date</th>
+            <th>Days Worked</th>
+            <th>Gross Pay</th>
+            <th>Deduction</th>
+            <th>Net Pay</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.PayrollId</td>
+                <td>@item.Employee?.FullName</td>
+                <td>@item.Date.ToString("yyyy-MM-dd")</td>
+                <td>@item.DaysWorked</td>
+                <td>@item.GrossPay.ToString("C")</td>
+                <td>@item.Deduction.ToString("C")</td>
+                <td>@item.NetPay.ToString("C")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.PayrollId" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.PayrollId" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,54 @@
+@model IEnumerable<MyMvcApp.Models.Payroll>
+
+@{
+    var employee = ViewBag.Employee as MyMvcApp.Models.Employee;
+    ViewData["Title"] = $"Payroll History - {employee?.FullName}";
+}
+
+<h2>Payroll History</h2>
+<h5>Employee: @employee?.FullName (@employee?.Position — @employee?.Department)</h5>
+<p><strong>Daily Rate:</strong> @employee?.DailyRate.ToString("C")</p>
+<hr />
+
+<p>
+    <a asp-controller="Payrolls" asp-action="Create" asp-route-employeeId="@employee?.EmployeeId" class="btn btn-primary btn-sm">+ Add Payroll for this Employee</a>
+    <a asp-controller="Employees" asp-action="Index" class="btn btn-secondary btn-sm">Back to Employees</a>
+</p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No payroll records found for this employee.</div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Payroll ID</th>
+                <th>Date</th>
+                <th>Days Worked</th>
+                <th>Gross Pay</th>
+                <th>Deduction</th>
+                <th>Net Pay</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.PayrollId</td>
+                    <td>@item.Date.ToString("yyyy-MM-dd")</td>
+                    <td>@item.DaysWorked</td>
+                    <td>@item.GrossPay.ToString("C")</td>
+                    <td>@item.Deduction.ToString("C")</td>
+                    <td>@item.NetPay.ToString("C")</td>
+                    <td>
+                        <a asp-controller="Payrolls" asp-action="Edit" asp-route-id="@item.PayrollId" class="btn btn-warning btn-sm">Edit</a>
+                        <a asp-controller="Payrolls" asp-action="Delete" asp-route-id="@item.PayrollId" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
